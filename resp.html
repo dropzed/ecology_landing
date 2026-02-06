@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Ответственность — НВОС</title>
+    <link rel="stylesheet" href="./style.css"/>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="topbar">
+        <div class="container">
+            <div class="topbar__row">
+                <div class="topbar__left">
+                    <p class="topbar__title">ГКУ МО "МОСОБЛЭКОМОНИТОРИНГ"</p>
+                    <p class="topbar__sub">Консультации ежедневно с 9:00 до 20:00</p>
+                </div>
+
+                <div class="topbar__center">
+                    <img class="emblem" src="emblem.png" alt="Эмблема"/>
+                </div>
+
+                <div class="topbar__right">
+                    <div class="phone">+7(800)333-22-33</div>
+                    <button class="btn" id="btnCall">Заказать звонок</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="stripe">
+    <div class="content-box">
+        <h2>
+            Ответственность для юридических лиц и индивидуальных<br/>
+            предпринимателей, осуществляющих хозяйственную и (или) иную<br/>
+            деятельность не выполнивших требования законодательства о<br/>
+            постановке на государственный учет объекта НВОС
+        </h2>
+
+        <div class="text">
+            <p>КоАП РФ Статья 8.46.</p>
+
+            <p>
+                Невыполнение или несвоевременное выполнение обязанности по подаче заявки на постановку на
+                государственный учет объектов, оказывающих негативное воздействие на окружающую среду, представлению сведений для актуализации учетных
+                сведений (введена Федеральным <a href="https://www.consultant.ru/document/cons_doc_LAW_165823/"
+                                                 target="_blank">законом от 21.07.2014 N 219-ФЗ</a>)
+            </p>
+
+            <p>
+                Невыполнение или несвоевременное выполнение обязанности по подаче заявки на постановку на
+                государственный учет объектов, оказывающих негативное воздействие на окружающую среду, представлению сведений для актуализации учетных
+                сведений - влечет наложение административного штрафа на должностных лиц в размере от пяти тысяч до двадцати тысяч
+                рублей; на юридических лиц - от тридцати тысяч до ста тысяч рублей.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer class="page-nav">
+    <div class="container">
+        <div class="page-nav__row">
+            <a class="btn secondary" href="./cat.html">Назад</a>
+            <a class="btn" href="./contact.html">Дальше</a>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL -->
+<div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__head">
+            <div class="modal__title" id="modalTitle">Форма</div>
+            <button class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+        </div>
+        <div class="modal__body">
+            <form class="form" id="form">
+                <div class="field">
+                    <label for="name">Имя</label>
+                    <input id="name" name="name" autocomplete="name" required/>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="phone">Телефон</label>
+                        <input id="phone" name="phone" inputmode="tel" placeholder="+7 ___ ___-__-__" required/>
+                    </div>
+                    <div class="field" id="msgWrap" style="display:none">
+                        <label for="msg">Сообщение</label>
+                        <input id="msg" name="msg" placeholder="Коротко о вопросе"/>
+                    </div>
+                </div>
+
+                <button class="btn" type="submit" id="submitBtn">Отправить</button>
+                <div class="note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</div>
+                <div class="ok" id="ok">Спасибо! Заявка отправлена.</div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="./main.js"></script>
+</body>
+</html>

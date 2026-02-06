@@ -1,64 +1,87 @@
-// smooth anchors
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', (e) => {
-        const id = a.getAttribute('href');
-        const el = document.querySelector(id);
-        if (!el) return;
-        e.preventDefault();
-        el.scrollIntoView({behavior: 'smooth', block: 'start'});
-        history.pushState(null, '', id);
-    });
-});
+(function(){
+    // ===== фиксируем высоту header в CSS переменную =====
+    const header = document.querySelector('.site-header');
+    const setHeaderH = () => {
+        if(!header) return;
+        const h = header.getBoundingClientRect().height;
+        document.documentElement.style.setProperty('--header-h', `${Math.round(h)}px`);
+    };
+    window.addEventListener('resize', setHeaderH);
+    setHeaderH();
 
-const backdrop = document.getElementById('backdrop');
-const modalTitle = document.getElementById('modalTitle');
-const msgWrap = document.getElementById('msgWrap');
-const submitBtn = document.getElementById('submitBtn');
-const ok = document.getElementById('ok');
-const form = document.getElementById('form');
+    // ===== скрытие header при прокрутке вниз =====
+    let lastY = window.scrollY;
+    const threshold = 8;
 
-let lastFocus = null;
+    window.addEventListener('scroll', () => {
+        if(!header) return;
 
-function openModal(kind) {
-    lastFocus = document.activeElement;
-    ok.style.display = 'none';
-    submitBtn.disabled = false;
-    form.reset();
+        const y = window.scrollY;
+        const diff = y - lastY;
 
-    if (kind === 'call') {
-        modalTitle.textContent = 'Заказать звонок';
-        msgWrap.style.display = 'none';
-        submitBtn.textContent = 'Заказать звонок';
-    } else {
-        modalTitle.textContent = 'Напишите нам';
-        msgWrap.style.display = '';
-        submitBtn.textContent = 'Отправить';
+        if (Math.abs(diff) < threshold) return;
+
+        if (diff > 0 && y > 120) {
+            // вниз
+            header.classList.add('header--hidden');
+        } else {
+            // вверх
+            header.classList.remove('header--hidden');
+        }
+
+        lastY = y;
+    }, { passive: true });
+
+    // ===== модалка =====
+    const backdrop = document.getElementById('backdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const msgWrap = document.getElementById('msgWrap');
+    const submitBtn = document.getElementById('submitBtn');
+    const ok = document.getElementById('ok');
+    const form = document.getElementById('form');
+    const closeBtn = document.getElementById('modalClose');
+
+    if (!backdrop || !modalTitle || !form) return;
+
+    let lastFocus = null;
+
+    function openModal(kind){
+        lastFocus = document.activeElement;
+        ok.style.display = 'none';
+        submitBtn.disabled = false;
+        form.reset();
+
+        if(kind === 'call'){
+            modalTitle.textContent = 'Заказать звонок';
+            msgWrap.style.display = 'none';
+            submitBtn.textContent = 'Заказать звонок';
+        }else{
+            modalTitle.textContent = 'Напишите нам';
+            msgWrap.style.display = '';
+            submitBtn.textContent = 'Отправить';
+        }
+
+        backdrop.style.display = 'flex';
+        backdrop.setAttribute('aria-hidden','false');
+        setTimeout(()=>document.getElementById('name')?.focus(), 0);
     }
 
-    backdrop.style.display = 'flex';
-    backdrop.setAttribute('aria-hidden', 'false');
-    setTimeout(() => document.getElementById('name').focus(), 0);
-}
+    function closeModal(){
+        backdrop.style.display = 'none';
+        backdrop.setAttribute('aria-hidden','true');
+        if(lastFocus) lastFocus.focus();
+    }
 
-function closeModal() {
-    backdrop.style.display = 'none';
-    backdrop.setAttribute('aria-hidden', 'true');
-    if (lastFocus) lastFocus.focus();
-}
+    document.getElementById('btnCall')?.addEventListener('click', ()=>openModal('call'));
+    document.getElementById('btnWrite')?.addEventListener('click', ()=>openModal('write'));
+    closeBtn?.addEventListener('click', closeModal);
 
-document.getElementById('btnCall').addEventListener('click', () => openModal('call'));
-document.getElementById('btnWrite').addEventListener('click', () => openModal('write'));
-document.getElementById('modalClose').addEventListener('click', closeModal);
-backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) closeModal();
-});
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && backdrop.style.display === 'flex') closeModal();
-});
+    backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && backdrop.style.display === 'flex') closeModal(); });
 
-// fake submit
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    ok.style.display = 'block';
-});
+    form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        submitBtn.disabled = true;
+        ok.style.display = 'block';
+    });
+})();

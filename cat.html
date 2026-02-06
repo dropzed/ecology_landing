@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Определение категории объекта НВОС</title>
+    <link rel="stylesheet" href="./style.css"/>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="topbar">
+        <div class="container">
+            <div class="topbar__row">
+                <div class="topbar__left">
+                    <p class="topbar__title">ГКУ МО "МОСОБЛЭКОМОНИТОРИНГ"</p>
+                    <p class="topbar__sub">Консультации ежедневно с 9:00 до 20:00</p>
+                </div>
+
+                <div class="topbar__center">
+                    <img class="emblem" src="emblem.png" alt="Эмблема"/>
+                </div>
+
+                <div class="topbar__right">
+                    <div class="phone">+7(800)333-22-33</div>
+                    <button class="btn" id="btnCall">Заказать звонок</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="stripe">
+    <div class="content-box">
+        <h2>Определение категории объекта НВОС</h2>
+        <div class="text">
+            <p>
+                В соответствии с п. 24 Правил создания и ведения государственного реестра объектов, оказывающих
+                негативное воздействие на окружающую среду: "В случае если объект соответствует нескольким критериям, на основании которых он
+                может быть отнесен одновременно к объектам I, II, III и (или) IV категории, объекту присваивается категория,
+                соответствующая категории по наибольшему уровню негативного воздействия на окружающую среду".
+            </p>
+
+            <p>
+                Определение категории объекта НВОС осуществляется при его постановке юридическим лицом, индивидуальным
+                предпринимателем на государственный учет в государственный реестр объектов, оказывающих негативное воздействие на окружающую
+                среду, в порядке, установленном Законом N 7-ФЗ (
+                <a href="https://www.consultant.ru/document/cons_doc_LAW_34823/e9e785e80f710f089b37d2ca6e385e5d56df33f8/"
+                   target="_blank">статьи 69 и 69.2</a>) и Правилами.
+                Категория может быть изменена на этапе рассмотрения заявки.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer class="page-nav">
+    <div class="container">
+        <div class="page-nav__row">
+            <a class="btn secondary" href="./info.html">Назад</a>
+            <a class="btn" href="./resp.html">Дальше</a>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL -->
+<div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__head">
+            <div class="modal__title" id="modalTitle">Форма</div>
+            <button class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+        </div>
+        <div class="modal__body">
+            <form class="form" id="form">
+                <div class="field">
+                    <label for="name">Имя</label>
+                    <input id="name" name="name" autocomplete="name" required/>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="phone">Телефон</label>
+                        <input id="phone" name="phone" inputmode="tel" placeholder="+7 ___ ___-__-__" required/>
+                    </div>
+                    <div class="field" id="msgWrap" style="display:none">
+                        <label for="msg">Сообщение</label>
+                        <input id="msg" name="msg" placeholder="Коротко о вопросе"/>
+                    </div>
+                </div>
+
+                <button class="btn" type="submit" id="submitBtn">Отправить</button>
+                <div class="note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</div>
+                <div class="ok" id="ok">Спасибо! Заявка отправлена.</div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="./main.js"></script>
+</body>
+</html>

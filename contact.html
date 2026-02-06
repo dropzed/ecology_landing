@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Свяжитесь с нами</title>
+    <link rel="stylesheet" href="./style.css"/>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="topbar">
+        <div class="container">
+            <div class="topbar__row">
+                <div class="topbar__left">
+                    <p class="topbar__title">ГКУ МО "МОСОБЛЭКОМОНИТОРИНГ"</p>
+                    <p class="topbar__sub">Консультации ежедневно с 9:00 до 20:00</p>
+                </div>
+
+                <div class="topbar__center">
+                    <img class="emblem" src="emblem.png" alt="Эмблема"/>
+                </div>
+
+                <div class="topbar__right">
+                    <div class="phone">+7(800)333-22-33</div>
+                    <button class="btn" id="btnCall">Заказать звонок</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="contact">
+    <div class="contact__left">
+        <h2>Свяжитесь с нами</h2>
+        <div class="info">
+            г. Москва, ул. Кулакова, дом 20, стр.1А, пом. VII, эт.1, ком. 15<br/>
+            Телефон: +7 (498) 602-20-74 (круглосуточно)<br/>
+            Почта: <a href="mailto:moem_info@mosreg.ru">moem_info@mosreg.ru</a><br/><br/>
+            Время работы: 8:00-19:00 без выходных
+        </div>
+    </div>
+
+    <div class="contact__map" aria-label="Карта">
+        <iframe title="Карта" loading="lazy"
+                src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae6176cbebdfffa80675ecefb87c0b7829e3dddb2f1051c8a3bd0d48e8266fe4f&amp;source=constructor"></iframe>
+    </div>
+</section>
+
+<footer class="page-nav">
+    <div class="container">
+        <div class="page-nav__row">
+            <a class="btn secondary" href="./resp.html">Назад</a>
+            <a class="btn" href="./index.html">В начало</a>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL -->
+<div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__head">
+            <div class="modal__title" id="modalTitle">Форма</div>
+            <button class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+        </div>
+        <div class="modal__body">
+            <form class="form" id="form">
+                <div class="field">
+                    <label for="name">Имя</label>
+                    <input id="name" name="name" autocomplete="name" required/>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="phone">Телефон</label>
+                        <input id="phone" name="phone" inputmode="tel" placeholder="+7 ___ ___-__-__" required/>
+                    </div>
+                    <div class="field" id="msgWrap" style="display:none">
+                        <label for="msg">Сообщение</label>
+                        <input id="msg" name="msg" placeholder="Коротко о вопросе"/>
+                    </div>
+                </div>
+
+                <button class="btn" type="submit" id="submitBtn">Отправить</button>
+                <div class="note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</div>
+                <div class="ok" id="ok">Спасибо! Заявка отправлена.</div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="./main.js"></script>
+</body>
+</html>

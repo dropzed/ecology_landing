@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Нормативная база — НВОС</title>
+    <link rel="stylesheet" href="./style.css"/>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="topbar">
+        <div class="container">
+            <div class="topbar__row">
+                <div class="topbar__left">
+                    <p class="topbar__title">ГКУ МО "МОСОБЛЭКОМОНИТОРИНГ"</p>
+                    <p class="topbar__sub">Консультации ежедневно с 9:00 до 20:00</p>
+                </div>
+
+                <div class="topbar__center">
+                    <img class="emblem" src="emblem.png" alt="Эмблема"/>
+                </div>
+
+                <div class="topbar__right">
+                    <div class="phone">+7(800)333-22-33</div>
+                    <button class="btn" id="btnCall">Заказать звонок</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="stripe">
+    <div class="content-box">
+        <h2>Нормативная база</h2>
+        <p class="lead">
+            Перечень нормативных правовых актов, регламентирующих проведение государственного учета объектов,<br/>
+            оказывающих негативное воздействие на окружающую среду:
+        </p>
+
+        <ul>
+            <li>
+                <a href="https://www.consultant.ru/document/cons_doc_LAW_34823/e9e785e80f710f089b37d2ca6e385e5d56df33f8/"
+                   target="_blank">ст.4.2, 69, 69.2 Федерального закона от 10.01.2002 N 7-ФЗ "Об охране
+                    окружающей среды"</a>;
+            </li>
+            <li>
+                <a href="https://www.consultant.ru/document/cons_doc_LAW_165823/3eeafbd3bdb64673818bd5cba64081209bddc7a4/"
+                   target="_blank"> ч. 3 ст.11 Федерального закона от 21.07.2014 N 219-ФЗ "О внесении изменений в
+                    Федеральный закон "Об
+                    охране окружающей среды" и отдельные законодательные акты Российской Федерации";</a>
+            </li>
+            <li>
+                <a href="https://www.consultant.ru/document/cons_doc_LAW_200161/" target="_blank">постановление Правительства Российской Федерации от 23.06.2016 N 572
+                    "Об утверждении Правил создания и ведения государственного реестра объектов, оказывающих негативное
+                    воздействие на окружающую среду"</a>;
+            </li>
+            <li>
+                <a href="https://www.consultant.ru/document/cons_doc_LAW_186693/" target="_blank">постановление
+                    Правительства Российской Федерации от 28.09.2015 N
+                    1029 "Об утверждении критериев отнесения объектов, оказывающих негативное воздействие на окружающую
+                    среду, к объектам I, II, III и IV категорий"</a>;
+            </li>
+            <li>
+                <a href="https://tk-expert.ru/lib/rg-updated/" target="_blank">постановление Правительства Российской
+                    Федерации от 28.08.2015 N 903
+                    "Об утверждении критериев определения объектов, подлежащих федеральному государственному экологическому
+                    надзору"</a>;
+            </li>
+            <li>
+                <a href="https://normativ.kontur.ru/document?moduleId=1&documentId=284731" target="_blank">приказ
+                    Минприроды России от 23.12.2015 N 554 "Об утверждении формы заявки о постановке объектов,
+                    оказывающих негативное воздействие на окружающую среду, на государственный учет, содержащей сведения,
+                    для внесения в государственный реестр объектов, оказывающих негативное воздействие на окружающую среду,
+                    в том числе в форме электронных документов, подписанных усиленной квалифицированной электронной
+                    подписью";</a>
+            </li>
+            <li>
+                <a href="http://publication.pravo.gov.ru/document/0001201602010038" target="_blank">приказ Минприроды
+                    России от 23.12.2015 N 553 "Об утверждении порядка формирования кодов объектов,
+                    оказывающих негативное воздействие на окружающую среду, и присвоения их соответствующим объектам".</a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<footer class="page-nav">
+    <div class="container">
+        <div class="page-nav__row">
+            <a class="btn secondary" href="./index.html">Назад</a>
+            <a class="btn" href="./info.html">Дальше</a>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL -->
+<div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__head">
+            <div class="modal__title" id="modalTitle">Форма</div>
+            <button class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
+        </div>
+        <div class="modal__body">
+            <form class="form" id="form">
+                <div class="field">
+                    <label for="name">Имя</label>
+                    <input id="name" name="name" autocomplete="name" required/>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="phone">Телефон</label>
+                        <input id="phone" name="phone" inputmode="tel" placeholder="+7 ___ ___-__-__" required/>
+                    </div>
+                    <div class="field" id="msgWrap" style="display:none">
+                        <label for="msg">Сообщение</label>
+                        <input id="msg" name="msg" placeholder="Коротко о вопросе"/>
+                    </div>
+                </div>
+
+                <button class="btn" type="submit" id="submitBtn">Отправить</button>
+                <div class="note">Нажимая к
+                    ::contentReference[oaicite:0]{index=0}
+                    нопку, вы соглашаетесь на обработку персональных данных.</div>
+                <div class="ok" id="ok">Спасибо! Заявка отправлена.</div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="./main.js"></script>
+</body>
+</html>
